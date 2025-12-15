@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - {{ current_user.username }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">User Profile</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Username</dt>
+                    <dd class="col-sm-9">{{ current_user.username }}</dd>
+
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">{{ current_user.email }}</dd>
+
+                    <dt class="col-sm-3">Member Since</dt>
+                    <dd class="col-sm-9">{{ current_user.created_at.strftime('%B %d, %Y') }}</dd>
+
+                    <dt class="col-sm-3">Total Videos</dt>
+                    <dd class="col-sm-9">{{ current_user.videos.count() }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">⚠ Danger Zone</h5>
+            </div>
+            <div class="card-body">
+                <p>Deleting your account will remove all your videos and data permanently.</p>
+                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+                    Delete Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary w-100 mb-2">
+                    Dashboard
+                </a>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary w-100">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Account Modal -->
+<div class="modal fade" id="deleteAccountModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-danger">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Delete Account</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Warning:</strong> This action cannot be undone!</p>
+                <p>All your videos and data will be permanently deleted.</p>
+                <p>Type your username to confirm:</p>
+                <input type="text" class="form-control" id="confirmUsername" placeholder="{{ current_user.username }}">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function deleteAccount() {
+        const confirmed = document.getElementById('confirmUsername').value;
+        if (confirmed === '{{ current_user.username }}') {
+            alert('Account deletion feature coming soon!');
+        } else {
+            alert('Username does not match!');
+        }
+    }
+</script>
+{% endblock %}
